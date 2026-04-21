@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Éclipse — Bar Restaurant · Les Lilas</title>
+<meta name="description" content="L'Éclipse, bar-restaurant au 5 Rue de Romainville, Les Lilas. Cuisine 100% maison, formule midi dès 13,50 €. Ouvert du lundi au samedi. Réservation : 01 41 83 03 59.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="L'Éclipse — Bar Restaurant · Les Lilas">
+<meta property="og:description" content="Bistrot français, cuisine généreuse & entièrement faite maison. À deux pas de Paris.">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir: #0d0d0d;
+  --noir2: #111111;
+  --creme: #f5f0e8;
+  --or: #c8a96e;
+  --or-light: #e8d5a3;
+  --or-dark: #a8883e;
+  --gris: #6b6560;
+  --gris-light: #9a9490;
+  --vert: #4caf7a;
+  --rouge: #c0392b;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--noir); color: var(--creme); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; line-height: 1.6; }
+
+/* HAMBURGER */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; z-index: 200; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--creme); transition: all 0.3s ease; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* NAV */
+nav#main-nav { position: fixed; top: 0; width: 100%; z-index: 150; padding: 1.2rem 4rem; display: flex; justify-content: space-between; align-items: center; transition: background 0.4s, padding 0.4s; }
+nav#main-nav.scrolled { background: rgba(13,13,13,0.97); backdrop-filter: blur(12px); padding: 0.9rem 4rem; border-bottom: 1px solid rgba(200,169,110,0.1); }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 1.35rem; letter-spacing: 0.1em; color: var(--or); text-decoration: none; flex-shrink: 0; }
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a { color: var(--creme); text-decoration: none; font-size: 0.74rem; letter-spacing: 0.17em; text-transform: uppercase; opacity: 0.75; transition: opacity 0.3s, color 0.3s; }
+.nav-links a:hover { opacity: 1; color: var(--or); }
+.nav-cta { background: var(--or) !important; color: var(--noir) !important; padding: 0.55rem 1.4rem; opacity: 1 !important; font-weight: 500 !important; transition: background 0.3s !important; }
+.nav-cta:hover { background: var(--or-light) !important; }
+#nav-status { display: flex; align-items: center; gap: 0.45rem; font-size: 0.68rem; letter-spacing: 0.1em; padding: 0.28rem 0.85rem; border-radius: 20px; font-weight: 400; white-space: nowrap; }
+#nav-status.ouvert { background: rgba(76,175,122,0.14); color: var(--vert); border: 1px solid rgba(76,175,122,0.28); }
+#nav-status.ferme  { background: rgba(192,57,43,0.11); color: #e57373; border: 1px solid rgba(192,57,43,0.28); }
+#nav-status .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+#nav-status.ouvert .dot { background: var(--vert); animation: pg 2s infinite; }
+#nav-status.ferme  .dot { background: #e57373; }
+@keyframes pg { 0%,100%{box-shadow:0 0 0 0 rgba(76,175,122,.5)} 50%{box-shadow:0 0 0 5px rgba(76,175,122,0)} }
+
+/* Mobile drawer */
+.nav-drawer { display: none; position: fixed; top: 0; right: 0; bottom: 0; width: min(300px,85vw); background: #131313; border-left: 1px solid rgba(200,169,110,0.15); z-index: 140; padding: 5.5rem 2rem 2rem; flex-direction: column; transform: translateX(100%); transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer a { display: block; padding: 0.95rem 0; color: var(--creme); text-decoration: none; font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid rgba(200,169,110,0.1); transition: color 0.3s; }
+.nav-drawer a:hover { color: var(--or); }
+.nav-drawer .drawer-cta { margin-top: 1.5rem; background: var(--or); color: var(--noir) !important; text-align: center; padding: 0.95rem; font-weight: 600; border-bottom: none; border-radius: 0; }
+.nav-overlay { display: none; position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
+.nav-overlay.open { display: block; }
+
+/* HERO */
+#hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding: 6rem 1.5rem 4rem; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 55% at 50% 38%, rgba(200,169,110,.1) 0%, transparent 65%), radial-gradient(ellipse 50% 40% at 15% 85%, rgba(200,169,110,.06) 0%, transparent 55%), radial-gradient(ellipse 40% 30% at 85% 15%, rgba(200,169,110,.04) 0%, transparent 50%); }
+.hero-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px; }
+.hero-line { width: 1px; height: 70px; background: linear-gradient(to bottom,transparent,var(--or)); margin: 0 auto 2rem; animation: fD 1.2s ease forwards; opacity: 0; }
+.hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--or); margin-bottom: 1.4rem; animation: fU 1s .3s ease forwards; opacity: 0; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3.8rem,12vw,9rem); line-height: .88; letter-spacing: -.02em; animation: fU 1s .5s ease forwards; opacity: 0; }
+.hero-title em { font-style: italic; color: var(--or); }
+.hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem,2.5vw,1.3rem); font-style: italic; color: var(--gris-light); margin-top: 1.5rem; letter-spacing: .05em; animation: fU 1s .7s ease forwards; opacity: 0; }
+.hero-badge { margin-top: 1.8rem; display: inline-flex; align-items: center; gap: .6rem; padding: .6rem 1.4rem; border-radius: 30px; font-size: .82rem; letter-spacing: .06em; animation: fU 1s .85s ease forwards; opacity: 0; font-weight: 400; }
+.hero-badge.ouvert { background: rgba(76,175,122,.11); color: var(--vert); border: 1px solid rgba(76,175,122,.24); }
+.hero-badge.ferme  { background: rgba(192,57,43,.09);  color: #e57373; border: 1px solid rgba(192,57,43,.24); }
+.hero-badge .dot   { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.hero-badge.ouvert .dot { background: var(--vert); animation: pg 2s infinite; }
+.hero-badge.ferme  .dot { background: #e57373; }
+.hero-next { font-size: .72rem; color: var(--gris); margin-top: .4rem; letter-spacing: .04em; animation: fU 1s .95s ease forwards; opacity: 0; }
+.hero-actions { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; animation: fU 1s 1s ease forwards; opacity: 0; }
+.hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .4rem; animation: fU 1s 1.3s ease forwards; opacity: 0; }
+.hero-scroll span { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gris); }
+.scroll-line { width: 1px; height: 45px; background: linear-gradient(to bottom,var(--or),transparent); animation: sp 2s ease-in-out infinite; }
+
+/* BUTTONS */
+.btn-p { background: var(--or); color: var(--noir); padding: .9rem 2rem; font-family: 'Jost',sans-serif; font-size: .78rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; transition: background .3s,transform .2s; display: inline-block; }
+.btn-p:hover { background: var(--or-light); transform: translateY(-2px); }
+.btn-g { background: transparent; color: var(--creme); padding: .9rem 2rem; font-family: 'Jost',sans-serif; font-size: .78rem; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; border: 1px solid rgba(200,169,110,.4); cursor: pointer; text-decoration: none; transition: border-color .3s,color .3s; display: inline-block; }
+.btn-g:hover { border-color: var(--or); color: var(--or); }
+
+/* INFOS BAR */
+.infos-bar { background: var(--or); padding: 1.1rem 2rem; display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; width: 100%; }
+.info-item { display: flex; align-items: center; gap: .6rem; color: var(--noir); font-size: .82rem; font-weight: 500; letter-spacing: .04em; }
+
+/* SECTION UTILS */
+.sw { padding: 6rem 4rem; max-width: 1320px; margin: 0 auto; }
+.stag { font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--or); display: block; margin-bottom: 1rem; }
+.stitle { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3.4rem); line-height: 1.08; margin-bottom: 1.5rem; }
+.div { width: 46px; height: 1px; background: var(--or); margin: 1.8rem 0; }
+
+/* STATUS BANNER */
+.sbanner { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.8rem; margin-bottom: 2.5rem; border-radius: 4px; max-width: 520px; }
+.sbanner.ouvert { background: rgba(76,175,122,.09); border: 1px solid rgba(76,175,122,.22); }
+.sbanner.ferme  { background: rgba(192,57,43,.08); border: 1px solid rgba(192,57,43,.2); }
+.sbanner .s-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.sbanner.ouvert .s-dot { background: var(--vert); animation: pg 2s infinite; }
+.sbanner.ferme  .s-dot { background: #e57373; }
+.sbanner .stxt strong { font-size: .9rem; font-weight: 500; display: block; }
+.sbanner.ouvert .stxt strong { color: var(--vert); }
+.sbanner.ferme  .stxt strong { color: #e57373; }
+.sbanner .stxt small { font-size: .74rem; color: var(--gris); }
+
+/* POINTS FORTS */
+.hgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; margin-top: 4rem; border: 1px solid rgba(200,169,110,.12); }
+.hcard { padding: 2.8rem 2.4rem; border-right: 1px solid rgba(200,169,110,.1); position: relative; overflow: hidden; transition: background .4s; }
+.hcard:last-child { border-right: none; }
+.hcard:hover { background: rgba(200,169,110,.05); }
+.hcard::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:transparent; transition:background .4s; }
+.hcard:hover::before { background: var(--or); }
+.h-icon { font-size: 2rem; margin-bottom: 1.3rem; display: block; }
+.h-title { font-family: 'Playfair Display', serif; font-size: 1.18rem; color: var(--or); margin-bottom: .75rem; }
+.h-text { font-size: .88rem; color: rgba(245,240,232,.62); line-height: 1.78; }
+.hgrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid rgba(200,169,110,.12); border-top: none; }
+.hgrid2 .hcard:last-child { border-right: none; }
+.hgrid2 .hcard { border-right: 1px solid rgba(200,169,110,.1); }
+
+/* CHIFFRES */
+.expstrip { background: linear-gradient(135deg,rgba(200,169,110,.12),rgba(200,169,110,.04)); border-top: 1px solid rgba(200,169,110,.2); border-bottom: 1px solid rgba(200,169,110,.2); padding: 3.5rem 4rem; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: center; gap: 2rem; text-align: center; }
+.exp-item .en { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3rem); color: var(--or); display: block; line-height: 1; margin-bottom: .35rem; }
+.exp-item .el { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); }
+.esep { width: 1px; height: 55px; background: rgba(200,169,110,.22); }
+
+/* ABOUT */
+.agrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.atext p { font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; line-height: 1.85; color: rgba(245,240,232,.74); margin-bottom: 1.1rem; }
+.rbadge { display: flex; align-items: center; gap: 1.2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(200,169,110,.17); }
+.stars { color: var(--or); font-size: 1rem; letter-spacing: 2px; }
+.rscore { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--or); }
+.rcnt { font-size: .77rem; color: var(--gris); }
+.vcard { background: linear-gradient(145deg,rgba(200,169,110,.1),rgba(200,169,110,.03)); border: 1px solid rgba(200,169,110,.17); padding: 2.5rem; position: relative; }
+.vcard::before { content:''; position:absolute; top:-1px; left:2.5rem; right:2.5rem; height:2px; background:var(--or); }
+.hgr { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.hi { display: flex; justify-content: space-between; font-size: .83rem; padding: .48rem 0; border-bottom: 1px solid rgba(200,169,110,.07); }
+.hi.today { background: rgba(200,169,110,.07); margin: 0 -.5rem; padding: .48rem .5rem; }
+.hi.today .hday { color: var(--creme); font-weight: 500; }
+.hday { color: var(--gris); }
+.htime { color: var(--or-light); }
+.hclosed { color: rgba(107,101,96,.4); }
+
+/* MENU */
+#menu { background: rgba(0,0,0,.25); padding: 6rem 0; }
+.mi { max-width: 1320px; margin: 0 auto; padding: 0 4rem; }
+.fbanner { background: rgba(200,169,110,.08); border: 1px solid rgba(200,169,110,.2); border-left: 3px solid var(--or); padding: 1.7rem 2.1rem; margin-bottom: 3.2rem; }
+.ftitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.18rem; color: var(--or); margin-bottom: .85rem; }
+.fitems { display: flex; gap: 2rem; flex-wrap: wrap; }
+.fitem { font-size: .87rem; color: var(--creme); }
+.fitem span { color: var(--or); font-weight: 500; margin-left: .4rem; }
+.mtabs { display: flex; margin-bottom: 2.8rem; border-bottom: 1px solid rgba(200,169,110,.17); overflow-x: auto; scrollbar-width: none; }
+.mtabs::-webkit-scrollbar { display: none; }
+.tbtn { background: none; border: none; color: var(--gris); font-family: 'Jost',sans-serif; font-size: .75rem; letter-spacing: .17em; text-transform: uppercase; padding: .85rem 1.5rem; cursor: pointer; position: relative; transition: color .3s; white-space: nowrap; }
+.tbtn.active { color: var(--or); }
+.tbtn.active::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:1.5px; background:var(--or); }
+.tcnt { display: none; }
+.tcnt.active { display: block; animation: fI .35s ease; }
+.mcat { margin-bottom: 2.8rem; }
+.ctitle { font-family: 'Playfair Display', serif; font-size: 1.38rem; color: var(--or); margin-bottom: 1.3rem; padding-bottom: .65rem; border-bottom: 1px solid rgba(200,169,110,.14); }
+.mitems { display: grid; }
+.mitem { display: flex; justify-content: space-between; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid rgba(255,255,255,.04); gap: 1rem; }
+.mitem:last-child { border-bottom: none; }
+.iname { font-family: 'Cormorant Garamond', serif; font-size: 1.04rem; color: var(--creme); }
+.idesc { font-size: .77rem; color: var(--gris); margin-top: .18rem; font-style: italic; }
+.iprice { font-size: .87rem; color: var(--or); white-space: nowrap; }
+
+/* RESERVATION */
+#reservation { padding: 6rem 0; border-top: 1px solid rgba(200,169,110,.1); }
+.ri { max-width: 1320px; margin: 0 auto; padding: 0 4rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; }
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.fg { display: flex; flex-direction: column; gap: .44rem; }
+.fg.full { grid-column: 1/-1; }
+label { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); }
+input,select,textarea { background: rgba(245,240,232,.04); border: 1px solid rgba(200,169,110,.17); color: var(--creme); font-family: 'Jost',sans-serif; font-size: .9rem; padding: .82rem 1rem; outline: none; transition: border-color .3s; width: 100%; -webkit-appearance: none; border-radius: 0; }
+input:focus,select:focus,textarea:focus { border-color: var(--or); }
+select option { background: #1a1a1a; }
+textarea { resize: vertical; min-height: 90px; }
+.cdet { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.7rem; padding-bottom: 1.7rem; border-bottom: 1px solid rgba(200,169,110,.09); }
+.cdet:last-child { border-bottom: none; margin-bottom: 0; }
+.cicon { width: 2.3rem; height: 2.3rem; border: 1px solid rgba(200,169,110,.26); display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0; }
+.ctxt strong { display: block; font-size: .67rem; letter-spacing: .2em; text-transform: uppercase; color: var(--or); margin-bottom: .22rem; font-weight: 400; }
+.ctxt p { font-size: .9rem; color: var(--creme); line-height: 1.6; }
+.ctxt a { color: var(--creme); text-decoration: none; transition: color .3s; }
+.ctxt a:hover { color: var(--or); }
+
+/* AVIS */
+#avis { padding: 6rem 0; border-top: 1px solid rgba(200,169,110,.08); }
+.ai { max-width: 1320px; margin: 0 auto; padding: 0 4rem; }
+.rgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; margin-top: 2.8rem; }
+.rcard { background: rgba(245,240,232,.03); border: 1px solid rgba(200,169,110,.1); padding: 2rem; transition: border-color .3s,transform .3s; }
+.rcard:hover { border-color: rgba(200,169,110,.27); transform: translateY(-3px); }
+.rstars { color: var(--or); font-size: .87rem; letter-spacing: 3px; margin-bottom: 1rem; }
+.rtext { font-family: 'Cormorant Garamond', serif; font-size: 1.04rem; line-height: 1.75; color: rgba(245,240,232,.77); margin-bottom: 1.4rem; font-style: italic; }
+.rby { font-size: .72rem; letter-spacing: .1em; color: var(--gris); text-transform: uppercase; }
+
+/* FOOTER */
+footer { padding: 2.4rem 4rem; border-top: 1px solid rgba(200,169,110,.11); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.flogo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--or); }
+.fcopy { font-size: .72rem; color: var(--gris); }
+footer a { color: var(--gris); text-decoration: none; font-size: .77rem; transition: color .3s; }
+footer a:hover { color: var(--or); }
+
+/* MODAL */
+.moverlay { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; backdrop-filter: blur(6px); padding: 1.5rem; }
+.moverlay.open { opacity: 1; pointer-events: all; }
+.mdl { background: #121212; border: 1px solid rgba(200,169,110,.27); padding: 2.8rem 2.3rem; max-width: 460px; width: 100%; position: relative; transform: translateY(20px); transition: transform .3s; text-align: center; }
+.moverlay.open .mdl { transform: translateY(0); }
+.mdl h3 { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: var(--or); margin-bottom: 1rem; }
+.mdl p { color: var(--gris); line-height: 1.75; margin-bottom: 1.5rem; }
+.mclose { position: absolute; top: 1rem; right: 1.2rem; background: none; border: none; color: var(--gris); font-size: 1.3rem; cursor: pointer; transition: color .3s; }
+.mclose:hover { color: var(--creme); }
+
+/* ANIMATIONS */
+@keyframes fU { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fD { from{opacity:0;transform:translateY(-22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fI { from{opacity:0} to{opacity:1} }
+@keyframes sp  { 0%,100%{opacity:.4} 50%{opacity:1} }
+.rev { opacity: 0; transform: translateY(27px); transition: opacity .7s ease,transform .7s ease; }
+.rev.vis { opacity: 1; transform: translateY(0); }
+.rd1 { transition-delay: .1s; }
+.rd2 { transition-delay: .2s; }
+.rd3 { transition-delay: .3s; }
+
+/* RESPONSIVE TABLET ≤1024 */
+@media(max-width:1024px){
+  nav#main-nav { padding: 1.1rem 2rem; }
+  nav#main-nav.scrolled { padding: .85rem 2rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-drawer { display: flex; }
+  .sw { padding: 5rem 2.5rem; }
+  .mi { padding: 0 2.5rem; }
+  .ri { padding: 0 2.5rem; grid-template-columns: 1fr; gap: 3.5rem; }
+  .ai { padding: 0 2.5rem; }
+  footer { padding: 2rem 2.5rem; }
+  .agrid { grid-template-columns: 1fr; gap: 3rem; }
+  .rgrid { grid-template-columns: 1fr 1fr; }
+  .hgrid { grid-template-columns: 1fr 1fr; }
+  .hgrid .hcard:nth-child(2) { border-right: none; }
+  .hgrid .hcard:nth-child(3) { border-top: 1px solid rgba(200,169,110,.1); grid-column:1/-1; border-right: none; }
+  .hgrid2 { grid-template-columns: 1fr; }
+  .hgrid2 .hcard { border-right: none; border-top: 1px solid rgba(200,169,110,.1); }
+  .expstrip { grid-template-columns: repeat(4,1fr); gap: 1rem; padding: 3rem 2.5rem; }
+  .esep { display: none; }
+  .hgr { grid-template-columns: 1fr; }
+}
+
+/* RESPONSIVE MOBILE ≤640 */
+@media(max-width:640px){
+  nav#main-nav { padding: 1rem 1.2rem; }
+  nav#main-nav.scrolled { padding: .8rem 1.2rem; }
+  .sw { padding: 4rem 1.2rem; }
+  .mi { padding: 0 1.2rem; }
+  .ri { padding: 0 1.2rem; }
+  .ai { padding: 0 1.2rem; }
+  footer { padding: 1.8rem 1.2rem; flex-direction: column; text-align: center; gap: .8rem; }
+  .infos-bar { gap: .9rem; padding: 1rem 1.2rem; }
+  .info-item { font-size: .75rem; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-actions .btn-p, .hero-actions .btn-g { width: 100%; max-width: 280px; text-align: center; }
+  .rgrid { grid-template-columns: 1fr; }
+  .hgrid { grid-template-columns: 1fr; border: none; }
+  .hgrid .hcard { border-right: none; border-bottom: 1px solid rgba(200,169,110,.1); }
+  .hgrid2 { border: none; }
+  .hgrid2 .hcard { border-right: none; }
+  .expstrip { grid-template-columns: 1fr 1fr; padding: 2.5rem 1.2rem; gap: 1.5rem; }
+  .fgrid { grid-template-columns: 1fr; }
+  .fg.full { grid-column: 1; }
+  .fitems { flex-direction: column; gap: .7rem; }
+  .mtabs { padding-bottom: 0; }
+  .tbtn { padding: .8rem 1rem; font-size: .7rem; }
+  #nav-status { display: none; }
+  .sbanner { padding: 1rem 1.2rem; }
+  .hero-scroll { display: none; }
+  .hgr { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">L'Éclipse</a>
+  <ul class="nav-links">
+    <li><a href="#points-forts">L'Expérience</a></li>
+    <li><a href="#about">Le Restaurant</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><div id="nav-status" class="ouvert"><div class="dot"></div><span id="nav-status-text">Ouvert</span></div></li>
+    <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="nav-overlay" id="nav-overlay" onclick="toggleMenu()"></div>
+<nav class="nav-drawer" id="nav-drawer">
+  <a href="#points-forts" onclick="toggleMenu()">L'Expérience</a>
+  <a href="#about" onclick="toggleMenu()">Le Restaurant</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#avis" onclick="toggleMenu()">Avis</a>
+  <a href="#reservation" class="drawer-cta" onclick="toggleMenu()">Réserver une table</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+  <p class="hero-eyebrow">Bar · Restaurant · 5 Rue de Romainville, Les Lilas</p>
+  <h1 class="hero-title">L'<em>Éclipse</em></h1>
+  <p class="hero-sub">Bistrot français · Cuisine généreuse &amp; entièrement faite maison</p>
+  <div id="hero-badge" class="hero-badge ouvert"><div class="dot"></div><span id="hero-badge-text">Ouvert maintenant</span></div>
+  <p id="hero-next" class="hero-next">Fermeture à minuit</p>
+  <div class="hero-actions">
+    <a href="#reservation" class="btn-p">Réserver une table</a>
+    <a href="#menu" class="btn-g">Voir le menu</a>
+  </div>
+
+</section>
+
+<!-- INFOS BAR -->
+<div class="infos-bar">
+  <div class="info-item"><span>📍</span>5 Rue de Romainville, 93260 Les Lilas</div>
+  <div class="info-item"><span>📞</span>01 41 83 03 59</div>
+  <div class="info-item"><span>⭐</span>4,5/5 · 691 avis Google</div>
+  <div class="info-item"><span>💶</span>20–30 € par personne</div>
+</div>
+
+<!-- POINTS FORTS -->
+<div id="points-forts" style="background:rgba(200,169,110,.03);border-top:1px solid rgba(200,169,110,.08);border-bottom:1px solid rgba(200,169,110,.08);">
+<div class="sw">
+  <div class="rev" style="text-align:center;max-width:660px;margin:0 auto 1rem;">
+    <span class="stag" style="text-align:center;">L'expérience L'Éclipse</span>
+    <h2 class="stitle" style="text-align:center;">Ce qui rend<br><em style="font-style:italic;color:var(--or);">L'Éclipse unique</em></h2>
+    <div class="div" style="margin:1.4rem auto;"></div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.12rem;line-height:1.88;color:rgba(245,240,232,.64);">À deux pas de Paris, à l'angle animé de la rue de Romainville, L'Éclipse est bien plus qu'un restaurant — c'est un rendez-vous chaleureux où chaque plat est préparé avec soin, chaque client accueilli comme un habitué.</p>
+  </div>
+
+  <div class="hgrid rev">
+    <div class="hcard">
+      <span class="h-icon">👨‍🍳</span>
+      <div class="h-title">Cuisine 100 % maison</div>
+      <p class="h-text">Chaque plat est élaboré sur place avec des produits frais soigneusement sélectionnés. Rien ne sort d'un sachet : du cassoulet à l'entrecôte XXL, tout est préparé avec passion et savoir-faire artisanal.</p>
+    </div>
+    <div class="hcard">
+      <span class="h-icon">❤️</span>
+      <div class="h-title">Accueil sincère &amp; convivial</div>
+      <p class="h-text">Le patron aime à discuter, l'équipe est dynamique et le sourire fait partie du service. On se sent chez soi dès la première visite — et les habitués reviennent pour ça autant que pour la cuisine.</p>
+    </div>
+    <div class="hcard">
+      <span class="h-icon">🍽️</span>
+      <div class="h-title">Portions généreuses</div>
+      <p class="h-text">À L'Éclipse, les assiettes sont copieuses et satisfaisantes. Nos clients ressortent toujours rassasiés et le sourire aux lèvres — c'est notre promesse depuis le premier jour.</p>
+    </div>
+  </div>
+
+  <div class="hgrid2 rev">
+    <div class="hcard">
+      <span class="h-icon">🎨</span>
+      <div class="h-title">Une ambiance artistique unique</div>
+      <p class="h-text">Les murs de L'Éclipse accueillent des œuvres originales — notamment les créations du tandem Jana &amp; JS — qui donnent au lieu une personnalité rare. Chaque visite est aussi une expérience visuelle, dans un cadre singulier avec sa belle terrasse de quartier.</p>
+    </div>
+    <div class="hcard">
+      <span class="h-icon">💰</span>
+      <div class="h-title">Rapport qualité-prix imbattable</div>
+      <p class="h-text">Formule du midi dès 13,50 €, carte entre 15 et 25 € — L'Éclipse propose une cuisine généreuse et savoureuse sans faire exploser votre budget. Un vrai bistrot français traditionnel, fidèle à ses valeurs d'accessibilité et de qualité.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CHIFFRES -->
+<div class="expstrip rev">
+  <div class="exp-item"><span class="en">4,5</span><span class="el">Note Google</span></div>
+  <div class="esep"></div>
+  <div class="exp-item"><span class="en">691</span><span class="el">Avis clients</span></div>
+  <div class="esep"></div>
+  <div class="exp-item"><span class="en">100%</span><span class="el">Fait maison</span></div>
+  <div class="esep"></div>
+  <div class="exp-item"><span class="en">20–30€</span><span class="el">Par personne</span></div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+<div class="sw">
+  <div class="agrid">
+    <div class="atext rev">
+      <span class="stag">Notre histoire</span>
+      <h2 class="stitle">Un bistrot de quartier<br>à l'âme chaleureuse</h2>
+      <div class="div"></div>
+      <div id="sbanner" class="sbanner ouvert">
+        <div class="s-dot"></div>
+        <div class="stxt"><strong id="s-text">Ouvert maintenant</strong><small id="s-sub">Fermeture à minuit</small></div>
+      </div>
+      <p>Situé à l'angle de la rue de Romainville et de la rue des Bruyères à Les Lilas, L'Éclipse est le rendez-vous incontournable des amateurs de bonne cuisine française. Un lieu vivant et convivial, où l'on célèbre ses 39 ans de mariage comme on prend un café entre amis.</p>
+      <p>Notre cuisine est entièrement faite maison, de l'entrée au dessert. Que vous veniez pour notre formule du midi, un burger signature ou une entrecôte XXL, vous repartirez toujours rassasié — c'est notre engagement.</p>
+      <div class="rbadge">
+        <div class="stars">★★★★½</div>
+        <div><div class="rscore">4,5 / 5</div><div class="rcnt">691 avis · Local Guides Google</div></div>
+      </div>
+    </div>
+    <div class="vcard rev rd1">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--or);letter-spacing:.06em;margin-bottom:1.4rem;">Horaires d'ouverture</h3>
+      <div class="hgr" id="hgr">
+        <div class="hi" data-day="1"><span class="hday">Lundi</span><span class="htime">08h30 – 00h00</span></div>
+        <div class="hi" data-day="2"><span class="hday">Mardi</span><span class="htime">08h30 – 00h00</span></div>
+        <div class="hi" data-day="3"><span class="hday">Mercredi</span><span class="htime">08h30 – 00h00</span></div>
+        <div class="hi" data-day="4"><span class="hday">Jeudi</span><span class="htime">08h30 – 00h00</span></div>
+        <div class="hi" data-day="5"><span class="hday">Vendredi</span><span class="htime">08h30 – 00h00</span></div>
+        <div class="hi" data-day="6"><span class="hday">Samedi</span><span class="htime">09h00 – 00h00</span></div>
+        <div class="hi" data-day="0"><span class="hday">Dimanche</span><span class="hclosed">Fermé</span></div>
+      </div>
+      <div style="margin-top:1.7rem;padding-top:1.4rem;border-top:1px solid rgba(200,169,110,.11);">
+        <p style="font-size:.77rem;color:var(--gris);line-height:1.7;margin-bottom:1.1rem;">Repas sur place · Vente à emporter · Livraison</p>
+        <a href="#reservation" class="btn-p" style="font-size:.74rem;">Réserver ma table →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+<div class="mi" style="padding-top:6rem;padding-bottom:6rem;">
+  <div class="rev">
+    <span class="stag">Notre carte</span>
+    <h2 class="stitle">Menu &amp; Suggestions</h2>
+    <div class="div"></div>
+  </div>
+  <div class="fbanner rev">
+    <div class="ftitle">Notre formule du midi à L'Éclipse</div>
+    <div class="fitems">
+      <div class="fitem">Entrée + Plat + Dessert <span>17,50 €</span></div>
+      <div class="fitem">Entrée + Plat <em>ou</em> Plat + Dessert <span>15,50 €</span></div>
+      <div class="fitem">Plat au choix <span>13,50 €</span></div>
+    </div>
+  </div>
+  <div class="mtabs rev">
+    <button class="tbtn active" onclick="showTab('e',this)">Entrées &amp; Plats</button>
+    <button class="tbtn" onclick="showTab('c',this)">À la carte</button>
+    <button class="tbtn" onclick="showTab('b',this)">Les Burgers</button>
+    <button class="tbtn" onclick="showTab('t',this)">Nos Tartines</button>
+    <button class="tbtn" onclick="showTab('d',this)">Desserts</button>
+  </div>
+  <div id="tab-e" class="tcnt active">
+    <div class="mcat"><h3 class="ctitle">Entrées</h3><div class="mitems">
+      <div class="mitem"><div><div class="iname">Œuf poché à la crème forestière</div></div></div>
+      <div class="mitem"><div><div class="iname">Rillette de cabillaud et toast grillé</div></div></div>
+      <div class="mitem"><div><div class="iname">Nem au poulet sauce tartare</div></div></div>
+    </div></div>
+    <div class="mcat"><h3 class="ctitle">Plats</h3><div class="mitems">
+      <div class="mitem"><div><div class="iname">Chiffonnade de rosbif</div><div class="idesc">Jus corsé aux aromates, julienne de légumes et pommes charlottes</div></div></div>
+      <div class="mitem"><div><div class="iname">Cassoulet à la cuisse de canard confite</div><div class="idesc">Saucisse de Toulouse, poitrine fumée et haricots blancs</div></div></div>
+      <div class="mitem"><div><div class="iname">Pavé de saumon frais grillé</div><div class="idesc">Beurre blanc, câpres, citron vert, jardinière de légumes et riz basmati</div></div></div>
+      <div class="mitem"><div><div class="iname">Burger Éclipse (180 gr)</div><div class="idesc">Viande hachée, fromage fondu, crudités, coupe de frites · Supplément bacon +1 €</div></div></div>
+    </div></div>
+    <div class="mcat"><h3 class="ctitle">Desserts</h3><div class="mitems">
+      <div class="mitem"><div class="iname">Poire pochée nappée à la fleur de miel</div></div>
+      <div class="mitem"><div class="iname">Mille-feuille à la vanille</div></div>
+      <div class="mitem"><div class="iname">Tiramisu saveur café</div></div>
+      <div class="mitem"><div><div class="iname">Café gourmand</div></div><div class="iprice">14,00 €</div></div>
+    </div></div>
+  </div>
+  <div id="tab-c" class="tcnt">
+    <p style="font-size:.77rem;color:var(--gris);margin-bottom:1.8rem;font-style:italic;">⏱ Temps d'attente plus long à la carte — environ 15 minutes</p>
+    <div class="mitems">
+      <div class="mitem"><div><div class="iname">Magret de canard du Sud-Ouest</div><div class="idesc">Jus corsé au vin rouge, légumes poêlés et pommes fondantes</div></div><div class="iprice">19,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Brochette kefta marinée aux épices libanaises</div><div class="idesc">Plancha, coupe de frites, jeune salade</div></div><div class="iprice">17,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Pièce de bœuf tranchée grillée</div><div class="idesc">Crème au poivre vert, cognac, jardinière de légumes, frites et jeune salade</div></div><div class="iprice">19,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Escalope de poulet fermier grillée</div><div class="idesc">Cantal affiné 6 mois, légumes du moment, pâtes fraîches au parmesan</div></div><div class="iprice">18,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Croustillant de poulet mariné aux épices à l'italienne</div><div class="idesc">Crème au poivre, cognac, légumes grillés, coupe de frites, jeune salade</div></div><div class="iprice">17,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Planche de grillade (bœuf, poulet, merguez)</div><div class="idesc">Crème au poivre, cognac, coupe de frites et jeune salade</div></div><div class="iprice">21,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Entrecôte XXL ⭐</div><div class="idesc">Sauce au poivre vert, cognac, servie sur planche, frites</div></div><div class="iprice">25,00 €</div></div>
+      <div class="mitem"><div><div class="iname">Grande salade fermière</div><div class="idesc">Croustillant de poulet, légumes poêlés, pommes fondantes persillées, œuf au plat</div></div><div class="iprice">16,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Grande salade du chef</div><div class="idesc">Burrata, jambon serrano, crudités, légumes poêlés, pommes fondantes persillées</div></div><div class="iprice">16,50 €</div></div>
+    </div>
+  </div>
+  <div id="tab-b" class="tcnt">
+    <div class="mitems">
+      <div class="mitem"><div><div class="iname">American Burger</div><div class="idesc">Viande hachée, sauce cheddar, œuf au plat, bacon, frites</div></div><div class="iprice">15,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Burger Gastro</div><div class="idesc">Viande hachée, fromage fondu, salade, pain bio, sauce gastro, frites · +bacon 1 €</div></div><div class="iprice">16,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Burger Italian ⭐</div><div class="idesc">Viande hachée, jambon serrano, Cantal et parmesan, frites</div></div><div class="iprice">16,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Burger Savoyard</div><div class="idesc">Sauce cheddar, tomme de Savoie, bacon, coupe de frites et salade</div></div><div class="iprice">16,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Fish Burger</div><div class="idesc">Poisson du jour pané maison, fromage fondu, crudités, frites, jeune salade</div></div><div class="iprice">16,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Chicken Master</div><div class="idesc">Filet de poulet croustillant, fromage fondu, crudités, frites, jeune salade</div></div><div class="iprice">15,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Véggy Burger</div><div class="idesc">Galette de pomme de terre maison, fromage fondu, crudités, légumes poêlés, frites</div></div><div class="iprice">16,50 €</div></div>
+    </div>
+  </div>
+  <div id="tab-t" class="tcnt">
+    <div class="mitems">
+      <div class="mitem"><div><div class="iname">Tartine à l'italienne</div><div class="idesc">Jambon de Parme, Cantal, herbes fraîches, légumes rôtis, frites, jeune salade</div></div><div class="iprice">15,50 €</div></div>
+      <div class="mitem"><div><div class="iname">Tartine océanique</div><div class="idesc">Saumon fumé de Norvège, herbes fraîches, Cantal affiné, légumes rôtis, frites, jeune salade</div></div><div class="iprice">15,50 €</div></div>
+    </div>
+  </div>
+  <div id="tab-d" class="tcnt">
+    <div class="mitems">
+      <div class="mitem"><div class="iname">Poire pochée nappée à la fleur de miel</div></div>
+      <div class="mitem"><div class="iname">Mille-feuille à la vanille</div></div>
+      <div class="mitem"><div class="iname">Tiramisu saveur café</div></div>
+      <div class="mitem"><div><div class="iname">Café gourmand</div></div><div class="iprice">14,00 €</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RESERVATION -->
+<div id="reservation">
+<div class="ri">
+  <div class="rev">
+    <span class="stag">Réservation</span>
+    <h2 class="stitle">Réserver<br>une table</h2>
+    <div class="div"></div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.87;color:rgba(245,240,232,.67);margin-bottom:2.4rem;">La réservation est vivement conseillée, notamment pour les dîners et les occasions spéciales. Vous pouvez également nous appeler directement.</p>
+    <div class="cdet"><div class="cicon">📞</div><div class="ctxt"><strong>Téléphone</strong><p><a href="tel:0141830359">01 41 83 03 59</a></p></div></div>
+    <div class="cdet"><div class="cicon">📍</div><div class="ctxt"><strong>Adresse</strong><p>5 Rue de Romainville<br>93260 Les Lilas</p></div></div>
+    <div class="cdet"><div class="cicon">🕗</div><div class="ctxt"><strong>Horaires</strong><p>Lun–Ven : 08h30 – 00h00<br>Samedi : 09h00 – 00h00<br>Dimanche : Fermé</p></div></div>
+    <div class="cdet"><div class="cicon">🚗</div><div class="ctxt"><strong>Options</strong><p>Repas sur place · Vente à emporter · Livraison</p></div></div>
+  </div>
+  <div class="rev rd1">
+    <!-- 
+      FORMULAIRE DE RÉSERVATION
+      Pour recevoir les demandes par email, remplacez la balise form par :
+      <form action="https://formspree.io/f/VOTRE_ID" method="POST">
+      (voir README.md pour les instructions complètes)
+    -->
+    <form onsubmit="handleResa(event)">
+      <div class="fgrid">
+        <div class="fg"><label for="prenom">Prénom *</label><input type="text" id="prenom" required placeholder="Jean"></div>
+        <div class="fg"><label for="nom">Nom *</label><input type="text" id="nom" required placeholder="Dupont"></div>
+        <div class="fg"><label for="email">Email *</label><input type="email" id="email" required placeholder="jean@exemple.fr"></div>
+        <div class="fg"><label for="tel">Téléphone *</label><input type="tel" id="tel" required placeholder="06 12 34 56 78"></div>
+        <div class="fg"><label for="date">Date *</label><input type="date" id="date" required></div>
+        <div class="fg"><label for="heure">Heure souhaitée *</label>
+          <select id="heure" required>
+            <option value="">Choisir…</option>
+            <option>12h00</option><option>12h30</option><option>13h00</option><option>13h30</option>
+            <option>19h00</option><option>19h30</option><option>20h00</option><option>20h30</option>
+            <option>21h00</option><option>21h30</option>
+          </select>
+        </div>
+        <div class="fg"><label for="couverts">Nombre de couverts *</label>
+          <select id="couverts" required>
+            <option value="">Choisir…</option>
+            <option>1 personne</option><option>2 personnes</option><option>3 personnes</option>
+            <option>4 personnes</option><option>5 personnes</option><option>6 personnes</option>
+            <option>7 personnes</option><option>8 personnes</option><option>9+ personnes</option>
+          </select>
+        </div>
+        <div class="fg"><label for="occasion">Occasion</label>
+          <select id="occasion">
+            <option value="">Aucune</option>
+            <option>Anniversaire</option><option>Repas d'affaires</option><option>Anniversaire de mariage</option><option>Autre</option>
+          </select>
+        </div>
+        <div class="fg full"><label for="message">Message ou demande particulière</label><textarea id="message" placeholder="Allergie, chaise haute, table en terrasse…"></textarea></div>
+        <div class="fg full"><button type="submit" class="btn-p" style="width:100%;padding:1.05rem;font-size:.8rem;border:none;cursor:pointer;">Envoyer ma demande de réservation</button></div>
+      </div>
+    </form>
+    <p style="font-size:.71rem;color:var(--gris);margin-top:1rem;line-height:1.6;">Confirmation par téléphone dans les plus brefs délais. Urgence : <a href="tel:0141830359" style="color:var(--or);text-decoration:none;">01 41 83 03 59</a></p>
+  </div>
+</div>
+</div>
+
+<!-- AVIS -->
+<div id="avis">
+<div class="ai" style="padding-top:6rem;padding-bottom:6rem;">
+  <div class="rev">
+    <span class="stag">Ce qu'ils en disent</span>
+    <h2 class="stitle">Avis de nos clients</h2>
+    <div class="div"></div>
+  </div>
+  <div class="rgrid">
+    <div class="rcard rev">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">"Excellent bistrot de quartier. Nous y avons fêté nos 39 ans de mariage. Les plats sont excellents et copieux, le patron est très sympathique. Réservation préférable. À recommander."</p>
+      <div class="rby">Georges Vallone · Local Guide · Décembre 2025</div>
+    </div>
+    <div class="rcard rev rd1">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">"Bistrot français traditionnel vraiment parfait. Rapport qualité-prix très correct. Les plats sont tous faits maison. Les patrons sont très sympathiques et n'hésitent pas à discuter. On y retournera avec plaisir."</p>
+      <div class="rby">Anthony Garnier · Local Guide · Novembre 2025</div>
+    </div>
+    <div class="rcard rev rd2">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">"Un accueil cordial et une ambiance conviviale pour ce bistrot de quartier. Qu'on y passe pour sa terrasse ou la finesse de sa cuisine, on en ressort toujours ravi. Les œuvres aux murs sont très stylées."</p>
+      <div class="rby">Sigismond Cassidanius · Local Guide · Décembre 2025</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.8rem;" class="rev">
+    <a href="https://www.google.com/maps/place/L'Eclipse" target="_blank" rel="noopener" class="btn-g">Voir les 691 avis Google →</a>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">L'Éclipse</div>
+  <div class="fcopy">© 2025 L'Éclipse Bar Restaurant · 5 Rue de Romainville, 93260 Les Lilas</div>
+  <a href="tel:0141830359">01 41 83 03 59</a>
+</footer>
+
+<!-- MODAL -->
+<div class="moverlay" id="modal">
+  <div class="mdl">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div style="font-size:2.4rem;margin-bottom:.9rem;">🍽️</div>
+    <h3>Demande envoyée !</h3>
+    <p>Merci pour votre demande de réservation.<br>Nous vous confirmerons votre table par téléphone dans les plus brefs délais.<br><br>Urgence : <strong style="color:var(--or);">01 41 83 03 59</strong></p>
+    <button class="btn-p" onclick="closeModal()" style="border:none;cursor:pointer;">Parfait, merci !</button>
+  </div>
+</div>
+
+<script>
+// ── HORAIRES RÉELS ──
+const SCH = {
+  0: null,
+  1:{o:[8,30],c:[24,0]}, 2:{o:[8,30],c:[24,0]}, 3:{o:[8,30],c:[24,0]},
+  4:{o:[8,30],c:[24,0]}, 5:{o:[8,30],c:[24,0]}, 6:{o:[9,0],c:[24,0]}
+};
+const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const toMin = (h,m) => h*60+m;
+
+function getStatus(){
+  const now = new Date();
+  const day = now.getDay();
+  const cur = toMin(now.getHours(), now.getMinutes());
+  const h = SCH[day];
+  if(!h){
+    for(let i=1;i<=7;i++){
+      const nd=(day+i)%7;
+      if(SCH[nd]){const[oh,om]=SCH[nd].o;return{open:false,next:`Prochain service : ${DAYS[nd]} à ${oh}h${om?om:'00'}`};}
+    }
+    return{open:false,next:'Consultez nos horaires'};
+  }
+  const oMin=toMin(...h.o), cMin=toMin(...h.c);
+  if(cur>=oMin && cur<cMin){
+    const rem=cMin-cur;
+    if(rem<=60) return{open:true,next:`Fermeture dans ${rem} min`};
+    const[ch,cm]=h.c;
+    return{open:true,next:`Fermeture à ${ch===24?'minuit':ch+'h'+(cm?cm:'00')}`};
+  } else if(cur<oMin){
+    return{open:false,next:`Ouverture aujourd'hui à ${h.o[0]}h${h.o[1]?h.o[1]:'00'}`};
+  } else {
+    for(let i=1;i<=7;i++){
+      const nd=(day+i)%7;
+      if(SCH[nd]){const[oh,om]=SCH[nd].o;const lbl=i===1?'Demain':DAYS[nd];return{open:false,next:`Prochain service : ${lbl} à ${oh}h${om?om:'00'}`};}
+    }
+    return{open:false,next:'Consultez nos horaires'};
+  }
+}
+
+function applyStatus(){
+  const s = getStatus();
+  const cls = s.open ? 'ouvert' : 'ferme';
+  const txt = s.open ? 'Ouvert maintenant' : 'Actuellement fermé';
+  // Nav
+  const ns = document.getElementById('nav-status');
+  ns.className = cls;
+  document.getElementById('nav-status-text').textContent = s.open ? 'Ouvert' : 'Fermé';
+  // Hero
+  const hb = document.getElementById('hero-badge');
+  hb.className = 'hero-badge ' + cls;
+  document.getElementById('hero-badge-text').textContent = txt;
+  document.getElementById('hero-next').textContent = s.next;
+  // Banner
+  const sb = document.getElementById('sbanner');
+  sb.className = 'sbanner ' + cls;
+  document.getElementById('s-text').textContent = txt;
+  document.getElementById('s-sub').textContent = s.next;
+  // Highlight today
+  const td = new Date().getDay();
+  document.querySelectorAll('.hi').forEach(el => {
+    el.classList.toggle('today', parseInt(el.dataset.day) === td);
+  });
+}
+
+applyStatus();
+setInterval(applyStatus, 60000);
+
+// ── TABS ──
+function showTab(id, btn){
+  document.querySelectorAll('.tcnt').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ── FORM ──
+function handleResa(e){e.preventDefault();document.getElementById('modal').classList.add('open');e.target.reset();}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
+document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+// ── MOBILE NAV ──
+function toggleMenu(){
+  const h=document.getElementById('hamburger'),d=document.getElementById('nav-drawer'),o=document.getElementById('nav-overlay');
+  h.classList.toggle('open'); d.classList.toggle('open'); o.classList.toggle('open');
+  document.body.style.overflow = d.classList.contains('open')?'hidden':'';
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>document.getElementById('main-nav').classList.toggle('scrolled',scrollY>60));
+
+// ── REVEAL ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
+},{threshold:0.07});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
